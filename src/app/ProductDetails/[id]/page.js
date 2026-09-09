@@ -1,11 +1,11 @@
-"use client";
+// ISR: revalidates every 60 seconds automatically in production
+export const revalidate = 60;
 
-import { useState, useEffect } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
-import useCartStore from "@/store/cartStore";
-import useProductsStore from "@/store/productsStore";
+import { connectDB } from "@/lib/mongoose";
+import Product from "@/models/Product";
 import Header from "@/components/Header/index";
 import Footer from "@/components/footer/Footer";
 
@@ -14,97 +14,42 @@ import ProductInfo from "@/components/productDetail/ProductInfo";
 import ProductActions from "@/components/productDetail/ProductActions";
 import SpecificationTable from "@/components/productDetail/SpecificationTable";
 
-export default function ProductDetails() {
-  const router = useRouter();
-  const params = useParams();
-  const _id = params.id;
-
-  const [product, setProduct] = useState(null);
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const { addToCart, cartItem } = useCartStore();
-  const { products, loading, ensureProductsLoaded, error } = useProductsStore();
-
-  useEffect(() => {
-    const loadProduct = async () => {
-      await ensureProductsLoaded();
-
-      if (!_id) {
-        setErrorMsg("معرف المنتج غير صحيح");
-        setTimeout(() => router.push("/"), 2000);
-        return;
-      }
-
-      if (loading) return;
-
-      if (!products || products.length === 0) {
-        setErrorMsg("تعذر تحميل المنتج");
-        return;
-      }
-
-      const foundProduct = products.find((p) => String(p._id) === String(_id));
-
-      if (foundProduct) {
-        setProduct(foundProduct);
-        setErrorMsg("");
-      } else {
-        setErrorMsg("المنتج غير موجود");
-        setTimeout(() => router.push("/"), 2000);
-      }
+// ── Metadata ─────────────────────────────────────────────
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  try {
+    await connectDB();
+    const product = await Product.findById(id).select("name brand description").lean();
+    if (!product) return { title: "المنتج غير موجود" };
+    return {
+      title: `${product.name} – Buy Tech`,
+      description: product.description || `${product.brand} – ${product.name}`,
     };
-
-    loadProduct();
-  }, [_id, products, router, ensureProductsLoaded, loading]);
-
-  const handleAddToCart = () => {
-    addToCart(_id);
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500" />
-      </div>
-    );
+  } catch {
+    return { title: "Buy Tech" };
   }
+}
 
-  if (error) return <p className="text-center text-red-500 my-20">{error}</p>;
+// ── Page ──────────────────────────────────────────────────
+export default async function ProductDetails({ params }) {
+  const { id } = await params;
 
-  if (!product) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <h2 className="text-2xl font-semibold text-gray-900">
-            المنتج غير موجود
-          </h2>
-          <p className="mt-2 text-gray-600">
-            المنتج الذي تبحث عنه غير موجود أو تم حذفه.
-          </p>
-          <Link
-            href="/"
-            className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-          >
-            العودة إلى الرئيسية
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  // Fetch only the requested product — no need to load all products
+  await connectDB();
+  const raw = await Product.findById(id).lean();
+
+  if (!raw) notFound();
+
+  // Serialize Mongoose ObjectIds and dates to plain JSON before passing to client components
+  const product = JSON.parse(JSON.stringify(raw));
 
   return (
     <>
       <Header />
-      <div
-        dir="ltr"
-        className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100"
-      >
+      <div dir="ltr" className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {errorMsg && (
-            <div className="mb-6 bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded text-center text-base font-semibold">
-              {errorMsg}
-            </div>
-          )}
-          {/* Breadcrumb Navigation */}
+
+          {/* Breadcrumb */}
           <nav className="flex mb-8" aria-label="Breadcrumb">
             <ol className="flex items-center space-x-2">
               <li>
@@ -115,10 +60,7 @@ export default function ProductDetails() {
               <li>
                 <div className="flex items-center">
                   <ChevronRight className="h-5 w-5 text-gray-400" />
-                  <Link
-                    href="/"
-                    className="ml-2 text-sm font-medium text-gray-500 hover:text-gray-700"
-                  >
+                  <Link href="/" className="ml-2 text-sm font-medium text-gray-500 hover:text-gray-700">
                     الرئيسية
                   </Link>
                 </div>
@@ -135,6 +77,7 @@ export default function ProductDetails() {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Image gallery */}
             <div>
               <ImageGallery
                 images={product.images || []}
@@ -143,6 +86,7 @@ export default function ProductDetails() {
               />
             </div>
 
+            {/* Product info + actions */}
             <div className="flex flex-col gap-8">
               <div className="bg-white rounded-2xl shadow-sm p-8 space-y-6">
                 <ProductInfo
@@ -153,10 +97,8 @@ export default function ProductDetails() {
                 />
 
                 <div className="border-t border-gray-100 pt-6">
-                  <ProductActions
-                    onAddToCart={handleAddToCart}
-                    cartItemCount={cartItem[product._id] || 0}
-                  />
+                  {/* ProductActions is a self-contained Client Component that manages the cart independently */}
+                  <ProductActions productId={product._id} />
                 </div>
               </div>
 
@@ -166,15 +108,13 @@ export default function ProductDetails() {
                 </h2>
                 <SpecificationTable
                   specifications={Object.entries(product.specs || {}).map(
-                    ([key, value]) => ({
-                      placeholder: key,
-                      value,
-                    })
+                    ([key, value]) => ({ placeholder: key, value })
                   )}
                 />
               </div>
             </div>
           </div>
+
         </div>
       </div>
       <Footer />

@@ -84,7 +84,7 @@ and deployed on **Railway**.
   👨‍💻 Developer
 
     Ashraf
-    Frontend Developer
+    Software Engineer
     📧 Email: ashrafelgezery2014@gmail.com
 
     🌐 Portfolio: https://ashraf-portfolio-seven.vercel.app/

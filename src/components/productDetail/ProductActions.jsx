@@ -1,17 +1,16 @@
+"use client";
+
 import { ShoppingCart, Heart } from "lucide-react";
 import { useState } from "react";
+import useCartStore from "@/store/cartStore";
 
-export default function ProductActions({
-  onAddToCart,
-  // onToggleFavorite,
-  // onBuyNow,
-  cartItemCount,
-  // isFavorite,
-  // isProcessing,
-  // isInBuyingProcess
-}) {
+export default function ProductActions({ productId }) {
   const [isFavorite, setIsFavorite] = useState(false);
   const isInBuyingProcess = false;
+
+  const { addToCart, cartItem } = useCartStore();
+  const cartItemCount = cartItem[productId] || 0;
+
   return (
     <div className="space-y-5">
       <div className="flex justify-center items-center gap-3">
@@ -29,7 +28,7 @@ export default function ProductActions({
         </button>
 
         <button
-          onClick={onAddToCart}
+          onClick={() => addToCart(productId)}
           className="flex items-center justify-center gap-2 w-full h-12 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded-xl shadow-md hover:shadow-xl transition-all duration-200 relative focus:outline-none focus:ring-2 focus:ring-blue-400"
         >
           <ShoppingCart className="w-5 h-5" />

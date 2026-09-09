@@ -6,7 +6,7 @@ import { jwtVerify } from 'jose';
 
 export async function middleware(req) {
 
-  console.log("🔵🔥 MIDDLEWARE FIRED → pathname:", req.nextUrl.pathname);
+  // console.log("🔵🔥 MIDDLEWARE FIRED → pathname:", req.nextUrl.pathname);
 
   const protectedRoutes = ['/dashboard', '/editor-panel', '/reports'];
   const isProtectedRoute = protectedRoutes.some(route => req.nextUrl.pathname.startsWith(route));
@@ -17,7 +17,7 @@ export async function middleware(req) {
   }
 
   const token = req.cookies.get("auth")?.value;
-  console.log("🎯 the value of token from middleware file is:", token ? token.substring(0, 20) + "..." : "No token");
+  // console.log("🎯 the value of token from middleware file is:", token ? token.substring(0, 20) + "..." : "No token");
 
   // If no token and trying to access protected route, redirect to login
   if (!token) {
@@ -27,7 +27,7 @@ export async function middleware(req) {
 
   try {
     console.log("JWT Secret:", process.env.JWT_SECRET ? "***" : "MISSING");
-    console.log("Token:", token.substring(0, 20) + "...");
+    // console.log("Token:", token.substring(0, 20) + "...");
     // Verify token using jose
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
     const { payload } = await jwtVerify(token, secret);
@@ -45,8 +45,8 @@ export async function middleware(req) {
       message: err.message,
       expiredAt: err.expiredAt
     });
-    console.log("JWT Secret exists:", !!process.env.JWT_SECRET);
-    console.log("Token exists:", !!token);
+    // console.log("JWT Secret exists:", !!process.env.JWT_SECRET);
+    // console.log("Token exists:", !!token);
     console.log("❗redirect to login Page");
     return NextResponse.redirect(new URL("/login", req.url));
   }
