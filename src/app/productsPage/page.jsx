@@ -31,24 +31,29 @@ function ProductsPageContent() {
 
   useEffect(() => {
     ensureProductsLoaded();
-  }, [ensureProductsLoaded]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Read category from URL once on mount — avoids infinite loop from searchParams reference changing
+  const categoryFromURL = searchParams.get("category");
 
   useEffect(() => {
-    const categoryFromURL = searchParams.get("category");
     if (categoryFromURL) {
       setFilters((prev) => ({
         ...prev,
         category: [categoryFromURL],
       }));
     }
-  }, [searchParams]);
+  // categoryFromURL is a stable string — safe as a dep
+  }, [categoryFromURL]);
 
   // Close filter sidebar automatically on mobile when filters change
-  useEffect(() => {
+  const handleFilterChange = (newFilters) => {
+    setFilters(newFilters);
     if (showFilters) {
       setShowFilters(false);
     }
-  }, [filters]);
+  };
 
   const isInCart = (productId) => !!cartItem[productId];
   const getProductQuantity = (productId) => cartItem[productId] || 0;
@@ -153,7 +158,7 @@ function ProductsPageContent() {
 
                 <FilterSection
                   filters={filters}
-                  setFilters={setFilters}
+                  setFilters={handleFilterChange}
                   products={products}
                 />
               </div>

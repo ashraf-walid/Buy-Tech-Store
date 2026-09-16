@@ -277,7 +277,7 @@ export default function DashboardClient({ initialUser }) {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 lg:p-8 pt-20 lg:pt-8">
+      <main className="flex-1 w-full min-w-0 overflow-x-hidden p-2.5 sm:p-4 lg:p-8 pt-20 lg:pt-8">
         {/* Desktop Page Header */}
         <div className="hidden lg:block bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 mb-6">
           <div className="flex items-center justify-between">
@@ -306,7 +306,7 @@ export default function DashboardClient({ initialUser }) {
         </div>
 
         {/* Content Area */}
-        <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 overflow-hidden">
+        <div className="w-full bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg border border-gray-200 sm:border-2 overflow-hidden">
           {renderContent()}
         </div>
       </main>

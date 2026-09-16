@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/icon1.png" />
@@ -23,6 +23,12 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/favicon_io/manifest.json" />
       </head>
       <body>
+        {/* Suppress Next.js auto-scroll warning caused by position:fixed header */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `history.scrollRestoration = 'manual';`,
+          }}
+        />
         <StoreInitializer />
         <ClerkProvider>
           {children}

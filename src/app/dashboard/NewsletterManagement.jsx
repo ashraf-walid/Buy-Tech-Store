@@ -106,26 +106,26 @@ export default function NewsletterManagement() {
     }
 
     return (
-        <div className="p-6 space-y-6">
+        <div className="p-3 sm:p-5 md:p-6 space-y-4 sm:space-y-6 w-full min-w-0" dir="rtl">
             {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="p-3 bg-white/20 rounded-xl">
-                            <Mail className="w-6 h-6 text-white" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
+                <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-white shadow-md sm:shadow-lg">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                        <div className="p-2.5 sm:p-3 bg-white/20 rounded-xl">
+                            <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                         </div>
-                        <span className="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">
+                        <span className="text-xs sm:text-sm font-medium bg-white/20 px-2.5 py-0.5 rounded-full">
                             الإجمالي
                         </span>
                     </div>
-                    <h3 className="text-3xl font-bold mb-1">{subscribers.length}</h3>
-                    <p className="text-blue-100 text-sm">مشترك في النشرة البريدية</p>
+                    <h3 className="text-2xl sm:text-3xl font-bold mb-1">{subscribers.length}</h3>
+                    <p className="text-blue-100 text-xs sm:text-sm">مشترك في النشرة البريدية</p>
                 </div>
             </div>
 
             {/* Actions Bar */}
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                <div className="relative w-full md:w-96">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div className="relative w-full sm:w-80 md:w-96">
                     <input
                         type="text"
                         placeholder="بحث عن بريد إلكتروني..."

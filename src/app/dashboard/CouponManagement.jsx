@@ -132,31 +132,31 @@ const CouponManagement = () => {
     }
 
     return (
-        <div className="p-6 max-w-7xl mx-auto" dir="rtl">
+        <div className="p-3 sm:p-5 md:p-6 max-w-7xl mx-auto w-full min-w-0" dir="rtl">
             {/* Header */}
-            <div className="mb-8">
-                <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <Ticket className="w-6 h-6 text-white" />
+            <div className="mb-4 sm:mb-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
+                    <div className="flex items-center gap-2.5 sm:gap-3">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
+                            <Ticket className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-gray-800">إدارة الكوبونات</h1>
-                            <p className="text-gray-600 text-sm">إدارة وتفعيل رموز الخصم</p>
+                            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">إدارة الكوبونات</h1>
+                            <p className="text-xs sm:text-sm text-gray-600">إدارة وتفعيل رموز الخصم</p>
                         </div>
                     </div>
                     <button
                         onClick={() => openModal()}
-                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl font-semibold"
+                        className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-base rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md font-semibold"
                     >
-                        <PlusCircle className="w-5 h-5" />
+                        <PlusCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                         <span>إضافة كوبون</span>
                     </button>
                 </div>
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div className="bg-white rounded-xl p-5 shadow-lg border-2 border-gray-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <div className="bg-white rounded-xl p-3.5 sm:p-5 shadow-md border-2 border-gray-200">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-gray-500 font-medium mb-1">إجمالي الكوبونات</p>

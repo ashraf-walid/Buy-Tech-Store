@@ -8,6 +8,8 @@ import Footer from "@/components/footer/Footer";
 import { connectDB } from "@/lib/mongoose";
 import Sale from "@/models/sale";
 
+export const dynamic = "force-dynamic";
+
 async function getSale() {
   try {
     await connectDB();

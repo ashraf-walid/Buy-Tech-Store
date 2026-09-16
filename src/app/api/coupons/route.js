@@ -3,6 +3,8 @@ import { connectDB } from '@/lib/mongoose';
 import Coupon from '@/models/Coupon';
 import { requireAdmin } from '@/lib/auth';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(req) {
   try {
     requireAdmin(req);

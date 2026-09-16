@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, ShoppingCart, Heart, BarChart2 } from "lucide-react";
 import Image from "next/image";
@@ -42,9 +42,11 @@ export default function SearchComponent() {
     }
   };
 
-  useOutsideClick(searchRef, () => {
+  const closeSearch = useCallback(() => {
     setIsFocused(false);
-  });
+  }, []);
+
+  useOutsideClick(searchRef, closeSearch);
 
   const filteredLaptops = searchQuery
     ? products.filter((laptop) => {

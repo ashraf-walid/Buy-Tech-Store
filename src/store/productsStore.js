@@ -2,11 +2,15 @@
 
 import { create } from "zustand";
 
+// Module-level singleton: only one fetch can ever be in-flight at once
+let fetchPromise = null;
+
 const useProductsStore = create((set, get) => ({
   products: [],
-  newProducts: [],          
-  bestSellerProducts: [],   
+  newProducts: [],
+  bestSellerProducts: [],
   loading: false,
+  hasLoaded: false,
   error: null,
 
   // Delete product
@@ -28,7 +32,7 @@ const useProductsStore = create((set, get) => ({
       });
     }
   },
-  
+
   // --- Fetch products from API ---
   fetchProducts: async () => {
     try {
@@ -49,24 +53,32 @@ const useProductsStore = create((set, get) => ({
         newProducts,
         bestSellerProducts,
         loading: false,
+        hasLoaded: true,
         error: null,
       });
     } catch (error) {
-      set({ loading: false, error: error.message });
+      set({ loading: false, hasLoaded: true, error: error.message });
+    } finally {
+      fetchPromise = null; // Reset so a manual refresh can work later
     }
   },
 
-  // Ensure loaded only once
-  ensureProductsLoaded: async () => {
-    const { products, loading, fetchProducts } = get();
+  // Ensure loaded only once — safe against concurrent calls
+  ensureProductsLoaded: () => {
+    const { hasLoaded, fetchProducts } = get();
 
-    if (products.length > 0) return;   // already loaded
-    if (loading) return;              // prevent double fetch
+    // Already loaded (even if empty) — do nothing
+    if (hasLoaded) return;
 
+    // A fetch is already in-flight — all callers share it
+    if (fetchPromise) return fetchPromise;
+
+    // First caller: kick off fetch and store the promise
     set({ loading: true });
-    await fetchProducts();
+    fetchPromise = fetchProducts();
+    return fetchPromise;
   },
-  
+
   getBestSellerProducts: () => get().bestSellerProducts,
   getNewProducts: () => get().newProducts,
 }));

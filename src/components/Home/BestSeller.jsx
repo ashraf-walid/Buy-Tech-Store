@@ -15,7 +15,8 @@ const BestSeller = () => {
 
   useEffect(() => {
     ensureProductsLoaded();
-  }, [ensureProductsLoaded]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const products = getBestSellerProducts();
 

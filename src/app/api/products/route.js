@@ -16,9 +16,7 @@ export async function GET() {
     await connectDB();
     const products = await Product.find(); 
 
-    // 3) Save into cache
     setCache("all_products", products);
-    console.log("✔️✔️✔️ products fetched from DB (cache disabled)")
 
     return new Response(JSON.stringify(products), { status: 200 });
   } catch (error) {

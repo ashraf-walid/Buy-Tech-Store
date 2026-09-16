@@ -197,14 +197,14 @@ export default function SaleManagement() {
     );
 
     return (
-        <div className="p-6 max-w-4xl mx-auto space-y-6">
-            <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-gray-800">إدارة قسم العروض</h1>
-                {message && <div className="text-green-600 font-medium bg-green-50 px-4 py-2 rounded-lg">{message}</div>}
-                {error && <div className="text-red-600 font-medium bg-red-50 px-4 py-2 rounded-lg">{error}</div>}
+        <div className="p-3 sm:p-5 md:p-6 max-w-4xl mx-auto space-y-4 sm:space-y-6 w-full min-w-0" dir="rtl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-800">إدارة قسم العروض</h1>
+                {message && <div className="text-green-600 font-medium bg-green-50 px-3 py-1.5 rounded-lg text-xs sm:text-sm">{message}</div>}
+                {error && <div className="text-red-600 font-medium bg-red-50 px-3 py-1.5 rounded-lg text-xs sm:text-sm">{error}</div>}
             </div>
 
-            <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-lg p-6 space-y-6 border border-gray-200">
+            <form onSubmit={handleSubmit} className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg p-3.5 sm:p-6 space-y-4 sm:space-y-6 border border-gray-200">
 
                 {/* Toggle Active */}
                 <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">

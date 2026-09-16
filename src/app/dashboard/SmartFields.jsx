@@ -144,14 +144,14 @@ export default function SmartSection({
   };
 
   return (
-    <div className="relative bg-gradient-to-br from-white via-gray-50 to-slate-50 rounded-2xl p-6 border-2 border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div className="relative bg-gradient-to-br from-white via-gray-50 to-slate-50 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 md:p-6 border-2 border-gray-200 shadow-md sm:shadow-lg hover:shadow-xl transition-shadow duration-300">
       {/* Decorative corner accent */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-bl-full -z-10"></div>
+      <div className="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-bl-full -z-10 pointer-events-none"></div>
 
       {legend && (
-        <div className="mb-6 pb-4 border-b-2 border-gray-200">
-          <h3 className="text-xl font-bold text-gray-800 flex items-center gap-3">
-            <span className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-xl shadow-md">
+        <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b-2 border-gray-200">
+          <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-800 flex items-center gap-2.5 sm:gap-3">
+            <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-sm sm:text-base rounded-lg sm:rounded-xl shadow-md shrink-0">
               {legend.includes("Basic")
                 ? "📝"
                 : legend.includes("Media")
@@ -162,12 +162,12 @@ export default function SmartSection({
                 ? "⚙️"
                 : "📋"}
             </span>
-            {legend}
+            <span>{legend}</span>
           </h3>
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4 md:gap-5">
         {fields.map((field) => {
           const {
             path,
@@ -188,13 +188,13 @@ export default function SmartSection({
           if (type === "array") value = joinArray(value);
           if (value === null) value = "";
 
-          const containerClass = `${colSpan === 2 ? "md:col-span-2" : ""} ${
+          const containerClass = `${colSpan >= 2 ? "sm:col-span-2" : ""} ${
             colSpan === 3 ? "md:col-span-3" : ""
           }`.trim();
           const inputClass =
-            `w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all outline-none bg-white disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed ${className}`.trim();
+            `w-full px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm border-2 border-gray-200 rounded-lg sm:rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all outline-none bg-white disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed ${className}`.trim();
           const labelClass =
-            "block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2";
+            "block text-xs sm:text-sm font-bold text-gray-700 mb-1.5 sm:mb-2 flex items-center gap-1.5 sm:gap-2";
           const icon = getFieldIcon(type, path);
 
           const handleChange = (e) => {
@@ -244,22 +244,22 @@ export default function SmartSection({
             return (
               <div key={path} className={containerClass}>
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
-                <div className="relative flex flex-wrap items-center gap-2 border-2 border-gray-200 rounded-xl px-3 py-2 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100 transition-all min-h-[52px]">
+                <div className="relative flex flex-wrap items-center gap-1.5 sm:gap-2 border-2 border-gray-200 rounded-lg sm:rounded-xl p-2 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100 transition-all min-h-[44px] sm:min-h-[50px]">
                   {tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium shadow-sm hover:shadow-md transition-shadow group"
+                      className="inline-flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-2.5 py-1 rounded-md sm:rounded-lg text-xs sm:text-sm font-medium shadow-xs"
                     >
                       <span>{tag}</span>
                       <button
                         type="button"
-                        className="hover:bg-white/20 rounded-full w-5 h-5 flex items-center justify-center transition-colors text-lg leading-none"
+                        className="hover:bg-white/20 rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center transition-colors text-sm sm:text-base leading-none"
                         onClick={() => handleRemoveTag(tag)}
                         disabled={disabled}
                         title="Remove tag"
@@ -279,20 +279,20 @@ export default function SmartSection({
                         ? placeholder || "Type and press Enter"
                         : ""
                     }
-                    className="flex-1 outline-none text-sm py-1 min-w-[120px] disabled:bg-transparent disabled:cursor-not-allowed"
+                    className="flex-1 outline-none text-xs sm:text-sm py-1 px-1 min-w-[100px] disabled:bg-transparent disabled:cursor-not-allowed"
                   />
                   {inputValue && (
                     <button
                       type="button"
                       onClick={handleAddTag}
-                      className="px-3 py-1 bg-blue-500 text-white rounded-lg text-xs font-medium hover:bg-blue-600 transition-colors"
+                      className="px-2.5 py-1 bg-blue-500 text-white rounded-md text-xs font-medium hover:bg-blue-600 transition-colors shrink-0"
                     >
                       Add
                     </button>
                   )}
                 </div>
                 {placeholder && (
-                  <small className="text-gray-500 text-xs mt-1.5 flex items-center gap-1">
+                  <small className="text-gray-500 text-xs mt-1 block flex items-center gap-1">
                     <span>💡</span> {placeholder}
                   </small>
                 )}
@@ -308,10 +308,10 @@ export default function SmartSection({
             return (
               <div key={path} className={containerClass}>
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
                 <div className="relative">
@@ -326,7 +326,7 @@ export default function SmartSection({
                     maxLength={maxLength}
                     {...inputProps}
                   />
-                  <div className="absolute bottom-2 right-2 text-xs text-gray-400 bg-white/80 px-2 py-1 rounded">
+                  <div className="absolute bottom-2 right-2 text-[10px] sm:text-xs text-gray-400 bg-white/80 px-1.5 py-0.5 rounded border border-gray-100">
                     {currentLength}/{maxLength}
                   </div>
                 </div>
@@ -340,18 +340,18 @@ export default function SmartSection({
             return (
               <div key={path} className={containerClass}>
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
-                <label className="group relative flex items-center justify-between px-4 py-3 bg-white border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition-all">
-                  <span className="flex items-center gap-3 text-sm font-bold text-gray-700">
-                    {icon && <span className="text-xl">{icon}</span>}
-                    {label || placeholder}
+                <label className="group relative flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-white border-2 border-gray-200 rounded-lg sm:rounded-xl cursor-pointer hover:border-blue-400 hover:bg-blue-50/50 transition-all">
+                  <span className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700">
+                    {icon && <span className="text-base sm:text-lg">{icon}</span>}
+                    <span>{label || placeholder}</span>
                   </span>
-                  <div className="relative">
+                  <div className="relative shrink-0 ml-2">
                     <input
                       type="checkbox"
                       disabled={disabled}
@@ -361,17 +361,13 @@ export default function SmartSection({
                       {...inputProps}
                     />
                     <div
-                      className={`w-14 h-6 rounded-full transition-colors flex  ${
+                      className={`w-11 h-6 sm:w-12 sm:h-6 rounded-full transition-colors flex items-center p-0.5 ${
                         isChecked
-                          ? "bg-gradient-to-r from-blue-500 to-blue-600"
-                          : "bg-gray-300"
+                          ? "bg-gradient-to-r from-blue-500 to-blue-600 justify-end"
+                          : "bg-gray-300 justify-start"
                       }`}
                     >
-                      <div
-                        className={`w-4 h-4 bg-white rounded-full shadow-md transform transition-transform ${
-                          isChecked ? "-translate-x-8" : "-translate-x-1"
-                        } mt-1`}
-                      ></div>
+                      <div className="w-5 h-5 bg-white rounded-full shadow-md transform transition-transform"></div>
                     </div>
                   </div>
                 </label>
@@ -387,15 +383,15 @@ export default function SmartSection({
               return (
                 <div key={path} className={containerClass}>
                   <label className={labelClass}>
-                    {icon && <span className="text-lg">{icon}</span>}
-                    {label}
+                    {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                    <span>{label}</span>
                     {required && (
-                      <span className="text-red-500 text-base">*</span>
+                      <span className="text-red-500 text-sm">*</span>
                     )}
                   </label>
                   <div className="relative">
                     <select
-                      className={`${inputClass} appearance-none pr-10`}
+                      className={`${inputClass} appearance-none pr-9`}
                       disabled={disabled || !category}
                       value={value || ""}
                       onChange={(e) =>
@@ -415,7 +411,7 @@ export default function SmartSection({
                     </select>
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
                       <svg
-                        className="w-5 h-5 text-gray-400"
+                        className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -430,7 +426,7 @@ export default function SmartSection({
                     </div>
                   </div>
                   {!category && (
-                    <small className="text-orange-500 text-xs mt-1.5 flex items-center gap-1">
+                    <small className="text-orange-500 text-xs mt-1 block flex items-center gap-1">
                       <span>⚠️</span> Please select a category first
                     </small>
                   )}
@@ -441,15 +437,15 @@ export default function SmartSection({
             return (
               <div key={path} className={containerClass}>
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
                 <div className="relative">
                   <select
-                    className={`${inputClass} appearance-none pr-10`}
+                    className={`${inputClass} appearance-none pr-9`}
                     disabled={disabled}
                     required={required}
                     value={value || ""}
@@ -468,7 +464,7 @@ export default function SmartSection({
                   </select>
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
                     <svg
-                      className="w-5 h-5 text-gray-400"
+                      className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -526,23 +522,23 @@ export default function SmartSection({
               >
                 {/* Label */}
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
 
                 {/* Trigger */}
                 <div
                   onClick={() => !disabled && setOpen(!open)}
-                  className={`border rounded-lg px-3 py-2 flex justify-between items-center cursor-pointer mt-1 ${
+                  className={`border-2 border-gray-200 rounded-lg sm:rounded-xl px-3 py-2 sm:py-2.5 flex justify-between items-center cursor-pointer min-h-[44px] sm:min-h-[48px] ${
                     disabled
                       ? "bg-gray-100 cursor-not-allowed"
                       : "bg-white hover:border-blue-400"
                   }`}
                 >
-                  <div className="flex flex-wrap gap-1 items-center text-sm text-gray-700">
+                  <div className="flex flex-wrap gap-1 items-center text-xs sm:text-sm text-gray-700">
                     {selectedValues.length > 0 ? (
                       selectedValues.map((val) => {
                         const option = field.options?.find(
@@ -551,11 +547,11 @@ export default function SmartSection({
                         return (
                           <span
                             key={val}
-                            className="flex items-center gap-1 bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full"
+                            className="flex items-center gap-1 bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs"
                           >
                             {option?.label || val}
                             <X
-                              className="h-3 w-3 cursor-pointer"
+                              className="h-3 w-3 cursor-pointer hover:text-blue-900"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 removeOption(val);
@@ -565,24 +561,24 @@ export default function SmartSection({
                         );
                       })
                     ) : (
-                      <span className="text-gray-400 text-sm">
+                      <span className="text-gray-400 text-xs sm:text-sm">
                         {placeholder || "Select options"}
                       </span>
                     )}
                   </div>
-                  <ChevronDown className="h-4 w-4 text-gray-500 ml-1" />
+                  <ChevronDown className="h-4 w-4 text-gray-500 ml-1 shrink-0" />
                 </div>
 
                 {/* Dropdown menu */}
                 {open && (
-                  <div className="absolute z-10 mt-1 w-full bg-white border rounded-lg shadow-md max-h-48 overflow-y-auto">
+                  <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-48 overflow-y-auto">
                     {field.options?.map((opt) => (
                       <div
                         key={opt.value}
                         onClick={() => toggleOption(opt.value)}
-                        className={`px-3 py-2 flex items-center justify-between cursor-pointer text-sm transition-colors ${
+                        className={`px-3 py-2 flex items-center justify-between cursor-pointer text-xs sm:text-sm transition-colors ${
                           selectedValues.includes(opt.value)
-                            ? "bg-blue-50 text-blue-700"
+                            ? "bg-blue-50 text-blue-700 font-medium"
                             : "hover:bg-gray-50 text-gray-700"
                         }`}
                       >
@@ -597,7 +593,7 @@ export default function SmartSection({
 
                 {/* Placeholder help text */}
                 {placeholder && (
-                  <small className="text-gray-500 text-xs mt-1.5 block flex items-center gap-1">
+                  <small className="text-gray-500 text-xs mt-1 block flex items-center gap-1">
                     <span>💡</span> {placeholder}
                   </small>
                 )}
@@ -620,21 +616,21 @@ export default function SmartSection({
             return (
               <div key={path} className={containerClass}>
                 <label className={labelClass}>
-                  {icon && <span className="text-lg">{icon}</span>}
-                  {label}
+                  {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                  <span>{label}</span>
                   {required && (
-                    <span className="text-red-500 text-base">*</span>
+                    <span className="text-red-500 text-sm">*</span>
                   )}
                 </label>
                 <div className="relative">
                   {unit && path?.includes("price") && (
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold text-sm">
+                    <span className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold text-xs sm:text-sm">
                       {unit}
                     </span>
                   )}
                   <input
                     className={`${inputClass} ${
-                      unit && path?.includes("price") ? "pl-16" : ""
+                      unit && path?.includes("price") ? "pl-14 sm:pl-16" : ""
                     }`}
                     disabled={disabled}
                     required={required}
@@ -648,7 +644,7 @@ export default function SmartSection({
                     {...inputProps}
                   />
                   {unit && !path?.includes("price") && (
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-sm">
+                    <span className="absolute right-3.5 sm:right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-xs sm:text-sm">
                       {unit}
                     </span>
                   )}
@@ -661,9 +657,9 @@ export default function SmartSection({
           return (
             <div key={path} className={containerClass}>
               <label className={labelClass}>
-                {icon && <span className="text-lg">{icon}</span>}
-                {label}
-                {required && <span className="text-red-500 text-base">*</span>}
+                {icon && <span className="text-sm sm:text-base">{icon}</span>}
+                <span>{label}</span>
+                {required && <span className="text-red-500 text-sm">*</span>}
               </label>
               <input
                 className={inputClass}

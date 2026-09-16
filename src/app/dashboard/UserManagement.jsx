@@ -90,28 +90,28 @@ const UserManagement = () => {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto" dir="rtl">
+    <div className="p-3 sm:p-5 md:p-6 max-w-7xl mx-auto w-full min-w-0" dir="rtl">
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
-              <Users className="w-6 h-6 text-white" />
+      <div className="mb-4 sm:mb-8">
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
+              <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-800">إدارة المستخدمين</h1>
-              <p className="text-gray-600 text-sm">عرض وإدارة حسابات المستخدمين</p>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">إدارة المستخدمين</h1>
+              <p className="text-xs sm:text-sm text-gray-600">عرض وإدارة حسابات المستخدمين</p>
             </div>
           </div>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white rounded-xl p-5 shadow-lg border-2 border-gray-200">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
+          <div className="bg-white rounded-xl p-3.5 sm:p-5 shadow-md border-2 border-gray-200">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500 font-medium mb-1">إجمالي المستخدمين</p>
-                <p className="text-3xl font-bold text-gray-800">{stats.total}</p>
+                <p className="text-xs sm:text-sm text-gray-500 font-medium mb-1">إجمالي المستخدمين</p>
+                <p className="text-2xl sm:text-3xl font-bold text-gray-800">{stats.total}</p>
               </div>
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
                 <Users className="w-6 h-6 text-blue-600" />

@@ -75,38 +75,38 @@ export default function ContactMessages() {
   }
 
   return (
-    <div className="p-6">
+    <div className="p-3 sm:p-5 md:p-6 w-full min-w-0" dir="rtl">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2 flex items-center gap-3">
-          <span className="text-blue-600">📧</span>
-          إدارة الرسائل
+      <div className="mb-4 sm:mb-6">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-1 flex items-center gap-2 sm:gap-3">
+          <span className="text-blue-600 text-xl sm:text-2xl">📧</span>
+          <span>إدارة الرسائل</span>
         </h1>
-        <p className="text-gray-600">عرض وإدارة رسائل العملاء</p>
+        <p className="text-xs sm:text-sm text-gray-600">عرض وإدارة رسائل العملاء</p>
       </div>
 
       {/* Search and Stats Bar */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 mb-6 border border-gray-100">
-        <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-          <div className="relative flex-1 max-w-md">
+      <div className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg p-3.5 sm:p-5 md:p-6 mb-4 sm:mb-6 border border-gray-100">
+        <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center justify-between">
+          <div className="relative flex-1 w-full max-w-md">
             <input
               type="text"
               placeholder="🔍 البحث في الرسائل..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-4 py-3 pl-12 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all outline-none"
+              className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 pl-10 sm:pl-12 text-xs sm:text-sm border-2 border-gray-200 rounded-lg sm:rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all outline-none"
             />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
           </div>
 
-          <div className="flex gap-4">
-            <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white flex justify-center items-center gap-3 px-6 py-3 rounded-xl shadow-md">
-              <div className="text-sm opacity-90">إجمالي الرسائل</div>
-              <div className="text-2xl font-bold">{messages.length}</div>
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-4 w-full md:w-auto">
+            <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-3 px-3 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl shadow-sm">
+              <div className="text-xs sm:text-sm opacity-90">إجمالي الرسائل</div>
+              <div className="text-lg sm:text-2xl font-bold">{messages.length}</div>
             </div>
-            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white flex justify-center items-center gap-3 px-6 py-3 rounded-xl shadow-md">
-              <div className="text-sm opacity-90">النتائج</div>
-              <div className="text-2xl font-bold">{filtered.length}</div>
+            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-3 px-3 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl shadow-sm">
+              <div className="text-xs sm:text-sm opacity-90">النتائج</div>
+              <div className="text-lg sm:text-2xl font-bold">{filtered.length}</div>
             </div>
           </div>
         </div>

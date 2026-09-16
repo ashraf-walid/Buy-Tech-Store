@@ -7,6 +7,7 @@ import {
   fieldsMedia,
   fieldsPricing,
   fieldsSpecs,
+  productTabs,
 } from "@/lib/fieldDefinitions";
 
 export default function EditProductModal({ product, isOpen, onClose, onSave }) {
@@ -275,49 +276,45 @@ export default function EditProductModal({ product, isOpen, onClose, onSave }) {
     });
   };
 
-  const tabs = [
-    { id: "basic", label: "📝 Basic Info", icon: "📝" },
-    { id: "media", label: "🏷️ Media & Tags", icon: "🏷️" },
-    { id: "pricing", label: "💰 Pricing", icon: "💰" },
-    { id: "specs", label: "⚙️ Specs", icon: "⚙️" },
-    { id: "images", label: "🖼️ Images", icon: "🖼️" },
-  ];
+  const tabs = productTabs;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fadeIn">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] overflow-hidden flex flex-col animate-slideUp">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4 animate-fadeIn">
+      <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-5xl max-h-[96vh] overflow-hidden flex flex-col animate-slideUp">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 flex justify-between items-center">
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3.5 sm:p-6 flex justify-between items-center">
           <div>
-            <h2 className="text-2xl font-bold">✏️ Edit {product.name} Product</h2>
-            <p className="text-blue-100 text-sm mt-1">
+            <h2 className="text-base sm:text-xl md:text-2xl font-bold truncate max-w-[240px] sm:max-w-md">✏️ Edit {product.name} Product</h2>
+            <p className="text-blue-100 text-xs sm:text-sm mt-0.5 sm:mt-1">
               Update product information
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center shrink-0"
           >
-            <span className="text-2xl">×</span>
+            <span className="text-xl sm:text-2xl">×</span>
           </button>
         </div>
 
         {/* Tabs Navigation */}
-        <div className="border-b border-gray-200 bg-gray-50 px-6">
-          <div className="flex gap-1 min-w-max">
+        <div className="border-b border-gray-200 bg-white p-1.5 sm:p-2.5">
+          <div className="grid grid-cols-5 gap-1 sm:gap-2 bg-gray-100/90 p-1 rounded-xl border border-gray-200/60 shadow-inner">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-6 py-3 font-medium transition-all relative whitespace-nowrap ${activeTab === tab.id
-                    ? "text-blue-600 bg-white"
-                    : "text-gray-600 hover:text-gray-800 hover:bg-gray-100"
+                className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg transition-all duration-200 text-center ${activeTab === tab.id
+                    ? "bg-white text-blue-600 shadow-md font-bold scale-[1.02]"
+                    : "text-gray-600 hover:text-gray-900 hover:bg-white/40 font-medium"
                   }`}
               >
-                {tab.label}
-                {activeTab === tab.id && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>
-                )}
+                <span className="text-base sm:text-lg shrink-0">{tab.icon}</span>
+                <span className="text-[10px] sm:text-xs md:text-sm font-semibold truncate">
+                  <span className="block sm:hidden">{tab.shortLabel || tab.label}</span>
+                  <span className="hidden sm:block">{tab.label}</span>
+                </span>
               </button>
             ))}
           </div>

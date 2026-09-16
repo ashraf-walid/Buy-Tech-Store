@@ -34,52 +34,52 @@
               { label: "Bestseller", value: "bestseller" },
               { label: "Exclusive", value: "exclusive" },
             ],
-            placeholder: "Select product tags",
+            placeholder: "Select tags",
             colSpan: 2,
           },
-        { label: "Extra Features", path: "extraFeatures", type: "tags", placeholder: "Add product features (press Enter to add)", colSpan: 2 },
+        { label: "Extra Features", path: "extraFeatures", type: "tags", placeholder: "Add feature...", colSpan: 2 },
     ];
 
     export const fieldsPricing = [
         { label: "Price", path: "price", type: "number", placeholder: "Price", required: true, inputProps: { min: 0, step: 1 } },
         { label: "Discount %", path: "discount", type: "number", placeholder: "Discount %", inputProps: { min: 0, max: 100, step: 1 } },
-        { label: "Stock", path: "stock", type: "number", placeholder: "Stock (leave blank for null)", inputProps: { min: 0, step: 1 } },
-        { label: "Warranty", path: "warranty", type: "text", placeholder: "warranty 1 year" },
-        { label: "Condition", path: "condition", type: "text", placeholder: "جديد / استيراد", colSpan: 2 },
+        { label: "Stock", path: "stock", type: "number", placeholder: "Stock quantity", inputProps: { min: 0, step: 1 } },
+        { label: "Warranty", path: "warranty", type: "text", placeholder: "e.g., 1 year" },
+        { label: "Condition", path: "condition", type: "text", placeholder: "e.g., New / Used", colSpan: 2 },
     ];
 
     export const fieldsSpecs = [
-        { label: "CPU Brand", path: "specs.cpu.brand", type: "text", placeholder: "CPU Brand Intel" },
-        { label: "CPU Model", path: "specs.cpu.model", type: "text", placeholder: "CPU Model Core i7-1255U" },
-        { label: "CPU Generation", path: "specs.cpu.generation", type: "number", placeholder: "CPU Generation 12" },
-        { label: "Base Clock (GHz)", path: "specs.cpu.baseClock", type: "number", placeholder: "Base Clock 1.7 (GHz)", inputProps: { step: 1 } },
-        { label: "Boost Clock (GHz)", path: "specs.cpu.boostClock", type: "number", placeholder: "Boost Clock 4.7 (GHz)", inputProps: { step: 1 } },
-        { label: "Cores", path: "specs.cpu.cores", type: "number", placeholder: "Cores 10" },
-        { label: "Threads", path: "specs.cpu.threads", type: "number", placeholder: "Threads 12" },
+        { label: "CPU Brand", path: "specs.cpu.brand", type: "text", placeholder: "e.g., Intel / AMD" },
+        { label: "CPU Model", path: "specs.cpu.model", type: "text", placeholder: "e.g., Core i7-1255U" },
+        { label: "CPU Generation", path: "specs.cpu.generation", type: "number", placeholder: "e.g., 12" },
+        { label: "Base Clock (GHz)", path: "specs.cpu.baseClock", type: "number", placeholder: "e.g., 1.7", inputProps: { step: 1 } },
+        { label: "Boost Clock (GHz)", path: "specs.cpu.boostClock", type: "number", placeholder: "e.g., 4.7", inputProps: { step: 1 } },
+        { label: "Cores", path: "specs.cpu.cores", type: "number", placeholder: "e.g., 10" },
+        { label: "Threads", path: "specs.cpu.threads", type: "number", placeholder: "e.g., 12" },
 
-        { label: "GPU Brand", path: "specs.gpu.brand", type: "text", placeholder: "GPU Brand Intel" },
-        { label: "GPU Model", path: "specs.gpu.model", type: "text", placeholder: "GPU Model Iris Xe" },
-        { label: "Dedicated GPU", path: "specs.gpu.dedicated", type: "checkbox", placeholder: "Dedicated GPU true / false" },
+        { label: "GPU Brand", path: "specs.gpu.brand", type: "text", placeholder: "e.g., NVIDIA / Intel" },
+        { label: "GPU Model", path: "specs.gpu.model", type: "text", placeholder: "e.g., RTX 4060" },
+        { label: "Dedicated GPU", path: "specs.gpu.dedicated", type: "checkbox", placeholder: "Dedicated GPU" },
 
-        { label: "RAM Size", path: "specs.ram.size", type: "number", placeholder: "RAM Size" },
-        { label: "RAM Type", path: "specs.ram.type", type: "text", placeholder: "RAM Type" },
-        { label: "RAM Speed (MHz)", path: "specs.ram.speed", type: "number", placeholder: "RAM Speed (MHz)" },
+        { label: "RAM Size", path: "specs.ram.size", type: "number", placeholder: "Size in GB" },
+        { label: "RAM Type", path: "specs.ram.type", type: "text", placeholder: "e.g., DDR5" },
+        { label: "RAM Speed (MHz)", path: "specs.ram.speed", type: "number", placeholder: "e.g., 4800" },
 
-        { label: "Storage Capacity", path: "specs.storage.capacity", type: "number", placeholder: "Storage Capacity" },
-        { label: "Storage Type", path: "specs.storage.type", type: "text", placeholder: "Storage Type (e.g., SSD/HDD)" },
-        { label: "Storage Interface", path: "specs.storage.interface", type: "text", placeholder: "Storage Interface (e.g., NVMe)" },
+        { label: "Storage Capacity", path: "specs.storage.capacity", type: "number", placeholder: "Capacity in GB" },
+        { label: "Storage Type", path: "specs.storage.type", type: "text", placeholder: "e.g., SSD / HDD" },
+        { label: "Storage Interface", path: "specs.storage.interface", type: "text", placeholder: "e.g., NVMe" },
 
-        { label: "Screen Size (inch)", path: "specs.screen.size", type: "number", placeholder: "Screen Size (inch)", inputProps: { step: 1 } },
-        { label: "Screen Resolution", path: "specs.screen.resolution", type: "text", placeholder: "Screen Resolution" },
-        { label: "Refresh Rate (Hz)", path: "specs.screen.refreshRate", type: "number", placeholder: "Refresh Rate (Hz)" },
+        { label: "Screen Size (inch)", path: "specs.screen.size", type: "number", placeholder: "Size in inches", inputProps: { step: 1 } },
+        { label: "Screen Resolution", path: "specs.screen.resolution", type: "text", placeholder: "e.g., 1920x1080" },
+        { label: "Refresh Rate (Hz)", path: "specs.screen.refreshRate", type: "number", placeholder: "e.g., 144" },
         { label: "Anti-Glare", path: "specs.screen.antiGlare", type: "checkbox", placeholder: "Anti-Glare" },
 
-        { label: "Battery Capacity (Wh)", path: "specs.battery.capacity", type: "number", placeholder: "Battery Capacity (Wh)" },
-        { label: "Battery Cells", path: "specs.battery.cells", type: "number", placeholder: "Battery Cells" },
+        { label: "Battery Capacity (Wh)", path: "specs.battery.capacity", type: "number", placeholder: "Capacity in Wh" },
+        { label: "Battery Cells", path: "specs.battery.cells", type: "number", placeholder: "e.g., 3" },
 
-        { label: "Operating System", path: "specs.OperatingSystem", type: "text", placeholder: "Operating System", colSpan: 3 },
-        { label: "Ports", path: "specs.ports", type: "tags", placeholder: "Add available ports (press Enter to add)", colSpan: 3 },
-        { label: "Connectivity", path: "specs.connectivity", type: "tags", placeholder: "Add available Connectivity (press Enter to add)", colSpan: 3 },
+        { label: "Operating System", path: "specs.OperatingSystem", type: "text", placeholder: "e.g., Windows 11", colSpan: 3 },
+        { label: "Ports", path: "specs.ports", type: "tags", placeholder: "Add port...", colSpan: 3 },
+        { label: "Connectivity", path: "specs.connectivity", type: "tags", placeholder: "Add connectivity...", colSpan: 3 },
 
         { label: "Weight (kg)", path: "specs.weight", type: "number", placeholder: "Weight (kg)", inputProps: { step: 1 } },
 
@@ -90,4 +90,12 @@
         { label: "Max Memory (GB)", path: "specs.maxMemory", type: "number", placeholder: "Max Memory (GB)" },
         { label: "Camera", path: "specs.camera", type: "text", placeholder: "Camera" },
         { label: "Audio", path: "specs.audio", type: "text", placeholder: "Audio" },
+    ];
+
+    export const productTabs = [
+        { id: "basic", label: "Basic Info", shortLabel: "Basic", icon: "📝" },
+        { id: "media", label: "Media & Tags", shortLabel: "Media", icon: "🏷️" },
+        { id: "pricing", label: "Pricing & Stock", shortLabel: "Pricing", icon: "💰" },
+        { id: "specs", label: "Specifications", shortLabel: "Specs", icon: "⚙️" },
+        { id: "images", label: "Images", shortLabel: "Images", icon: "🖼️" },
     ];

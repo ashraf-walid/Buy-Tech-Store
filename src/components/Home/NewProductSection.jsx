@@ -20,7 +20,8 @@ const NewProductSection = () => {
 
   useEffect(() => {
     ensureProductsLoaded();
-  }, [ensureProductsLoaded]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % newProducts.length);
