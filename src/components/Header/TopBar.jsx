@@ -34,6 +34,15 @@ const TopBar = ({ scrolledEnough }) => (
         <span className="text-xs">01094096548</span>
         <WhatsAppIcon className="w-5 h-5" />
       </a>
+      <a
+        href="https://wa.me/201000980788"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-1.5 text-gray-200 hover:text-[#25D366] transition-colors duration-300"
+      >
+        <span className="text-xs">01000980788</span>
+        <WhatsAppIcon className="w-5 h-5" />
+      </a>
       {/* Facebook */}
       <Link
         href="https://www.facebook.com/2M.technology.eg"

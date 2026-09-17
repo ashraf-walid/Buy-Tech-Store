@@ -38,6 +38,13 @@ export function ContactInfo() {
             >
               01094096548
             </a>
+            <a
+              href="tel:01000980788"
+              className="text-gray-600 hover:text-sky-500 transition-colors duration-150 mt-1 block"
+              dir="ltr"
+            >
+              01000980788
+            </a>
           </div>
         </div>
 
@@ -83,6 +90,14 @@ export function ContactInfo() {
 
           <a
             href="https://wa.me/201094096548"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-1.5 text-gray-200 hover:text-[#25D366] transition-colors duration-300"
+          >
+            <WhatsAppIcon className="w-6 h-6 text-gray-400 hover:text-sky-500" />
+          </a>
+          <a
+            href="https://wa.me/201000980788"
             target="_blank"
             rel="noopener noreferrer"
             className="gap-1.5 text-gray-200 hover:text-[#25D366] transition-colors duration-300"

@@ -120,6 +120,10 @@ export default function HelpPage() {
                             <Phone className="w-5 h-5 ml-2" />
                             01094096548
                         </a>
+                        <a href="tel:01000980788" className="inline-flex items-center justify-center px-6 py-3 border border-gray-500 text-base font-medium rounded-md text-white hover:bg-gray-700 transition-colors">
+                            <Phone className="w-5 h-5 ml-2" />
+                            01000980788
+                        </a>
                     </div>
                 </div>
 

@@ -42,6 +42,15 @@ export default function Footer() {
                 <WhatsAppIcon className="w-5 h-5" />
               </Link>
               <Link
+                href="https://wa.me/201000980788"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-gray-800 hover:bg-green-500 p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-green-400"
+                aria-label="واتساب"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+              </Link>
+              <Link
                 href="https://www.instagram.com/2M.technology.eg/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -189,12 +198,20 @@ export default function Footer() {
                   className="text-green-400"
                   aria-label="رقم الهاتف"
                 />
-                <a
-                  href="tel:01094096548"
-                  className="text-gray-300 hover:text-[var(--color-light-blue)] transition-colors focus:outline-none focus:underline"
-                >
-                  01094096548
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="tel:01094096548"
+                    className="text-gray-300 hover:text-[var(--color-light-blue)] transition-colors focus:outline-none focus:underline"
+                  >
+                    01094096548
+                  </a>
+                  <a
+                    href="tel:01000980788"
+                    className="text-gray-300 hover:text-[var(--color-light-blue)] transition-colors focus:outline-none focus:underline"
+                  >
+                    01000980788
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2 rtl:gap-2">
                 <Mail

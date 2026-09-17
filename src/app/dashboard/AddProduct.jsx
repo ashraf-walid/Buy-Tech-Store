@@ -274,7 +274,7 @@ export default function AddProduct() {
             {/* Main Form Card */}
             <div className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg overflow-hidden border border-gray-200">
                 {/* Tabs Navigation - Sticky below mobile header (top-16 = 64px) */}
-                <div className="sticky top-16 lg:top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur-md p-1.5 sm:p-2.5 shadow-xs">
+                <div className="sticky top-2 lg:top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur-md p-1.5 sm:p-2.5 shadow-xs">
                         <div className="grid grid-cols-5 gap-1 sm:gap-2 bg-gray-100/90 p-1 rounded-xl border border-gray-200/60 shadow-inner">
                             {tabs.map(tab => (
                                 <button
