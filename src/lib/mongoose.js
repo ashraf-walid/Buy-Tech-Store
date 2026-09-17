@@ -23,9 +23,7 @@ export async function connectDB() {
   }
 
   if (!cached.promise) {
-    const opts = {
-      family: 4,
-    };
+    const opts = {};
 
     cached.promise = mongoose.connect(uri, opts).then((mongoose) => {
       return mongoose;

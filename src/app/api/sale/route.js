@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongoose";
 import Sale from "@/models/sale";
 import { requireAdmin } from "@/lib/auth";
-
 import { deleteImageByUrl } from "@/lib/cloudinary";
 
 export async function GET() {
