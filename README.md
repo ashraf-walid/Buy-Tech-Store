@@ -1,102 +1,72 @@
-# 🛒 Buy Tech Store
+# Buy Tech Store
 
-**Buy Tech Store** is a modern e-commerce web app for selling laptops and computer devices.  
-It is built with **Next.js (App Router)**, **MongoDB**, **Zustand**, and **Tailwind CSS**,  
-and deployed on **Railway**.
+**Live store:** https://buy-tech-store.vercel.app
 
----
+Buy Tech Store is an Arabic RTL e-commerce application for laptops and computer devices. It includes a customer storefront, product discovery, cart and checkout flows, order management, coupons, and an administration dashboard.
 
-## 🚀 Features
+## Features
 
-- ⚡ Fast and responsive UI built with Next.js.
-- 🧩 Global state management using Zustand.
-- 🗄️ MongoDB database for products, users, and orders.
-- 🖼️ Cloudinary integration for image storage and optimization.
-- 🔑 Authentication using NextAuth (planned).
-- 💰 Cash on delivery (COD) payment system.
-- 🛍️ Shopping cart and order management.
-- 🔎 Dynamic search and category filtering.
-- 🌙 Fully RTL Arabic layout support.
+- Arabic RTL storefront with responsive product, category, search, and filtering pages
+- Product details, cart, checkout, order confirmation, and cash-on-delivery flow
+- Customer account pages and authentication with Clerk
+- Admin dashboard for products, orders, users, coupons, and store content
+- MongoDB-backed products, orders, users, coupons, newsletter, and contact data
+- Cloudinary image upload and management
+- Coupons, sale products, FAQ/help pages, policies, and WhatsApp contact integration
+- SEO metadata and performance-oriented Next.js rendering
 
----
+## Tech stack
 
-## 🧠 Tech Stack
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19 |
+| Styling | Tailwind CSS 4, Radix UI, Lucide icons |
+| State | Zustand |
+| Database | MongoDB with Mongoose |
+| Authentication | Clerk, with JWT-based admin checks where used |
+| Media | Cloudinary |
+| Deployment | Vercel for the public storefront |
 
-| Technology | Purpose |
-|-------------|----------|
-| **Next.js 14 (App Router)** | Frontend & API routes |
-| **MongoDB (Mongoose)** | Database for products & users |
-| **Zustand** | Global state management |
-| **Tailwind CSS** | Styling and responsive design |
-| **Cloudinary** | Image hosting & optimization |
-| **NextAuth (planned)** | Authentication system |
-| **Railway** | Hosting and deployment |
+## Run locally
 
----
+```bash
+git clone https://github.com/ashraf-walid/Buy-Tech-Store.git
+cd Buy-Tech-Store
+npm install
+npm run dev
+```
 
-## ⚙️ Installation
+Create `.env.local` with your own service credentials:
 
-1. **Clone the repository**
-   
-   git clone https://github.com/ashraf-walid/Buy-Tech-Store.git
+```env
+MONGODB_URI=
+JWT_SECRET=
+ADMINS=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+NEXT_PUBLIC_WHATSAPP_PHONE_NUMBER=
+```
 
-   cd Buy-Tech-Store
+Clerk also requires its standard publishable and secret keys in the deployment environment.
 
-   MONGODB_URI="your_mongodb_connection_string"
+## Scripts
 
-   CLOUDINARY_CLOUD_NAME=your_cloud_name
-   CLOUDINARY_API_KEY=your_api_key
-   CLOUDINARY_API_SECRET=your_api_secret
+```bash
+npm run dev     # development server
+npm run build   # production build
+npm run start   # production server
+npm run lint    # ESLint
+```
 
-   NEXTAUTH_SECRET=your_secret_key
+## Load testing
 
+The repository includes Locust scripts and notes from a December 2025 load test: 50 concurrent users for more than five minutes, 2,691 requests, 0.15% failure rate, and a 110 ms median response time in that test environment. See `LOCUST_SETUP.md` and `PERFORMANCE_TIPS.md` for the setup and context.
 
-  🔒 Security
+## Author
 
-    Secure environment variables in .env.local.
+**Ashraf Elgezery** — Full-Stack Developer
 
-    Server-side API validation using Next.js Route Handlers.
-
-    Protected admin actions (add/edit/delete products).
-
-    No sensitive data exposed on the client side.
-
-  📦 Deployment
-
-    Hosted on Railway
-
-    Environment variables managed via Railway dashboard
-
-    ## Load Test Results (Dec 2, 2025)
-
-    - **Concurrent Users**: 50
-    - **Test Duration**: 5+ minutes
-    - **Total Requests**: 2,691
-    - **Failure Rate**: 0.15%
-    - **Order Success Rate**: 100% (77/77)
-    - **Median Response**: 110ms
-    - **95th Percentile**: 350ms
-
-    ✅ Production Ready
-
-
-
-  👨‍💻 Developer
-
-    Ashraf
-    Software Engineer
-    📧 Email: ashrafelgezery2014@gmail.com
-
-    🌐 Portfolio: https://ashraf-portfolio-seven.vercel.app/
-
-
-
-
-
-
-
-
-
-
-
-
+- Portfolio: https://ashraf-portfolio-seven.vercel.app
+- GitHub: https://github.com/ashraf-walid
+- Email: ashrafelgezery2014@gmail.com
